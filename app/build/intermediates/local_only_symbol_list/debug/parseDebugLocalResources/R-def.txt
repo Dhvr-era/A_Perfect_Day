@@ -1,0 +1,25 @@
+R_DEF: Internal format may change without notice
+local
+color ic_launcher_background
+drawable ic_launcher_foreground
+mipmap ic_launcher
+mipmap ic_launcher_foreground
+mipmap ic_launcher_round
+string add_note
+string app_name
+string back
+string cancel
+string confirm_delete_message
+string confirm_delete_title
+string delete
+string delete_note
+string edit_note
+string empty_notes
+string empty_notes_hint
+string new_note
+string note_hint
+string notes_title
+string save_note
+string title_hint
+string update_note
+style Theme.TheNotes
