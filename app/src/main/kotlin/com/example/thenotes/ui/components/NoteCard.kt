@@ -104,7 +104,10 @@ fun NoteCard(
                     MaterialTheme.colorScheme.secondaryContainer
             ) {
                 Text(
-                    text = "+${note.points}",
+                    text = androidx.compose.ui.res.stringResource(
+                        com.example.thenotes.R.string.points_badge, 
+                        note.points
+                    ),
                     style = MaterialTheme.typography.labelMedium,
                     color = if (note.isCompleted) 
                         MaterialTheme.colorScheme.onPrimary 

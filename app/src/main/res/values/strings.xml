@@ -1,20 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Daily Tasks</string>
-    <string name="notes_title">Notes</string>
-    <string name="add_note">Add Note</string>
-    <string name="save_note">Save Note</string>
-    <string name="update_note">Update Note</string>
-    <string name="delete_note">Delete Note</string>
-    <string name="title_hint">Title</string>
-    <string name="note_hint">Note content</string>
-    <string name="empty_notes">No notes yet</string>
-    <string name="empty_notes_hint">Tap the + button to create your first note</string>
-    <string name="confirm_delete_title">Delete Note</string>
-    <string name="confirm_delete_message">Are you sure you want to delete this note?</string>
+    <string name="tasks_title">Daily Tasks</string>
+    <string name="add_task">Add Task</string>
+    <string name="save_task">Save Task</string>
+    <string name="update_task">Update Task</string>
+    <string name="delete_task">Delete Task</string>
+    <string name="title_hint">Task Title</string>
+    <string name="note_hint">Notes (optional)</string>
+    <string name="empty_tasks">No tasks yet</string>
+    <string name="empty_tasks_hint">Tap + to add your first task and start earning points!</string>
+    <string name="confirm_delete_title">Delete Task</string>
+    <string name="confirm_delete_message">Are you sure you want to delete this task?</string>
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="back">Back</string>
-    <string name="new_note">New Note</string>
-    <string name="edit_note">Edit Note</string>
+    <string name="new_task">New Task</string>
+    <string name="edit_task">Edit Task</string>
+    <string name="search_placeholder">Search tasks...</string>
+    <string name="total_points">Total Points</string>
+    <string name="completed_tasks">Completed</string>
+    <string name="points_badge">+%1$d</string>
+    <string name="points_support">Points you\'ll earn when completed</string>
 </resources>

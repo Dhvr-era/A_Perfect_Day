@@ -10,11 +10,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -31,6 +30,20 @@ fun NoteListScreen(
 ) {
     val allNotes by viewModel.allNotes.collectAsState()
     val totalPoints by viewModel.totalPoints.collectAsState()
+    
+    var searchQuery by remember { mutableStateOf("") }
+    
+    val filteredNotes = remember(allNotes, searchQuery) {
+        if (searchQuery.isBlank()) {
+            allNotes
+        } else {
+            allNotes.filter { 
+                it.title.contains(searchQuery, ignoreCase = true) || 
+                it.content.contains(searchQuery, ignoreCase = true)
+            }
+        }
+    }
+
     val completedCount = allNotes.count { it.isCompleted }
     val totalCount = allNotes.size
 
@@ -39,7 +52,7 @@ fun NoteListScreen(
             TopAppBar(
                 title = { 
                     Text(
-                        text = "Daily Tasks",
+                        text = stringResource(com.example.thenotes.R.string.tasks_title),
                         style = MaterialTheme.typography.titleLarge
                     )
                 },
@@ -57,7 +70,7 @@ fun NoteListScreen(
             ) {
                 Icon(
                     imageVector = Icons.Default.Add,
-                    contentDescription = "Add Task"
+                    contentDescription = stringResource(com.example.thenotes.R.string.add_task)
                 )
             }
         }
@@ -86,7 +99,7 @@ fun NoteListScreen(
                 ) {
                     Column {
                         Text(
-                            text = "Total Points",
+                            text = stringResource(com.example.thenotes.R.string.total_points),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                         )
@@ -115,7 +128,7 @@ fun NoteListScreen(
                         horizontalAlignment = Alignment.End
                     ) {
                         Text(
-                            text = "Completed",
+                            text = stringResource(com.example.thenotes.R.string.completed_tasks),
                             style = MaterialTheme.typography.labelLarge,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.7f)
                         )
@@ -130,7 +143,39 @@ fun NoteListScreen(
                 }
             }
 
-            if (allNotes.isEmpty()) {
+            // Search Bar
+            OutlinedTextField(
+                value = searchQuery,
+                onValueChange = { searchQuery = it },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                placeholder = { Text(stringResource(com.example.thenotes.R.string.search_placeholder)) },
+                leadingIcon = {
+                    Icon(
+                        imageVector = androidx.compose.material.icons.filled.Search,
+                        contentDescription = null
+                    )
+                },
+                trailingIcon = {
+                    if (searchQuery.isNotEmpty()) {
+                        IconButton(onClick = { searchQuery = "" }) {
+                            Icon(
+                                imageVector = androidx.compose.material.icons.filled.Clear,
+                                contentDescription = "Clear search"
+                            )
+                        }
+                    }
+                },
+                singleLine = true,
+                shape = RoundedCornerShape(12.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedBorderColor = MaterialTheme.colorScheme.primary,
+                    unfocusedBorderColor = MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)
+                )
+            )
+
+            if (filteredNotes.isEmpty()) {
                 // Empty state
                 Column(
                     modifier = Modifier
@@ -140,18 +185,24 @@ fun NoteListScreen(
                     verticalArrangement = Arrangement.Center
                 ) {
                     Text(
-                        text = "✅",
+                        text = if (searchQuery.isEmpty()) "✅" else "🔍",
                         style = MaterialTheme.typography.displayLarge
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "No tasks yet",
+                        text = if (searchQuery.isEmpty()) 
+                            stringResource(com.example.thenotes.R.string.empty_tasks) 
+                        else 
+                            "No results for \"$searchQuery\"",
                         style = MaterialTheme.typography.titleMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Tap + to add your first task and start earning points!",
+                        text = if (searchQuery.isEmpty())
+                            stringResource(com.example.thenotes.R.string.empty_tasks_hint)
+                        else
+                            "Try searching for something else",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.outline,
                         textAlign = TextAlign.Center
@@ -164,7 +215,7 @@ fun NoteListScreen(
                     contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    items(allNotes, key = { it.id }) { note ->
+                    items(filteredNotes, key = { it.id }) { note ->
                         NoteCard(
                             note = note,
                             onClick = { onNoteClick(note) },

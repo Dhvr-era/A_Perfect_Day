@@ -9,8 +9,8 @@ import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.thenotes.viewmodel.NoteViewModel
@@ -54,8 +54,8 @@ fun AddEditNoteScreen(
     if (showDeleteDialog) {
         AlertDialog(
             onDismissRequest = { showDeleteDialog = false },
-            title = { Text("Delete Task") },
-            text = { Text("Are you sure you want to delete this task?") },
+            title = { Text(stringResource(com.example.thenotes.R.string.confirm_delete_title)) },
+            text = { Text(stringResource(com.example.thenotes.R.string.confirm_delete_message)) },
             confirmButton = {
                 TextButton(
                     onClick = {
@@ -64,12 +64,15 @@ fun AddEditNoteScreen(
                         onSave()
                     }
                 ) {
-                    Text("Delete", color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = stringResource(com.example.thenotes.R.string.delete),
+                        color = MaterialTheme.colorScheme.error
+                    )
                 }
             },
             dismissButton = {
                 TextButton(onClick = { showDeleteDialog = false }) {
-                    Text("Cancel")
+                    Text(stringResource(com.example.thenotes.R.string.cancel))
                 }
             }
         )
@@ -79,13 +82,16 @@ fun AddEditNoteScreen(
         topBar = {
             TopAppBar(
                 title = { 
-                    Text(if (isEditing) "Edit Task" else "New Task")
+                    Text(
+                        if (isEditing) stringResource(com.example.thenotes.R.string.edit_task) 
+                        else stringResource(com.example.thenotes.R.string.new_task)
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Back"
+                            contentDescription = stringResource(com.example.thenotes.R.string.back)
                         )
                     }
                 },
@@ -94,7 +100,7 @@ fun AddEditNoteScreen(
                         IconButton(onClick = { showDeleteDialog = true }) {
                             Icon(
                                 imageVector = Icons.Default.Delete,
-                                contentDescription = "Delete",
+                                contentDescription = stringResource(com.example.thenotes.R.string.delete_task),
                                 tint = MaterialTheme.colorScheme.error
                             )
                         }
@@ -119,8 +125,8 @@ fun AddEditNoteScreen(
             OutlinedTextField(
                 value = title,
                 onValueChange = { title = it },
-                label = { Text("Task Title") },
-                placeholder = { Text("What do you need to do?") },
+                label = { Text(stringResource(com.example.thenotes.R.string.title_hint)) },
+                placeholder = { Text(stringResource(com.example.thenotes.R.string.title_hint)) },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 colors = OutlinedTextFieldDefaults.colors(
@@ -138,7 +144,7 @@ fun AddEditNoteScreen(
                         points = newValue
                     }
                 },
-                label = { Text("Points") },
+                label = { Text(stringResource(com.example.thenotes.R.string.total_points)) },
                 placeholder = { Text("10") },
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
@@ -151,7 +157,7 @@ fun AddEditNoteScreen(
                     )
                 },
                 supportingText = {
-                    Text("Points you'll earn when completed")
+                    Text(stringResource(com.example.thenotes.R.string.points_support))
                 },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = MaterialTheme.colorScheme.primary,
@@ -163,8 +169,8 @@ fun AddEditNoteScreen(
             OutlinedTextField(
                 value = content,
                 onValueChange = { content = it },
-                label = { Text("Notes (optional)") },
-                placeholder = { Text("Add details or notes...") },
+                label = { Text(stringResource(com.example.thenotes.R.string.note_hint)) },
+                placeholder = { Text(stringResource(com.example.thenotes.R.string.note_hint)) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(1f),
@@ -192,7 +198,8 @@ fun AddEditNoteScreen(
                 )
             ) {
                 Text(
-                    text = if (isEditing) "Update Task" else "Add Task",
+                    text = if (isEditing) stringResource(com.example.thenotes.R.string.update_task)
+                    else stringResource(com.example.thenotes.R.string.save_task),
                     style = MaterialTheme.typography.titleMedium
                 )
             }

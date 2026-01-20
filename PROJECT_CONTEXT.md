@@ -34,13 +34,19 @@ A gamified task/checklist app built for Android using **Kotlin**, **Jetpack Comp
 - [x] **Phase 1**: Initial Note-taker build (Completed).
 - [x] **Phase 2**: Gamification Hybrid update (Completed - Tasks + Points + Checkboxes).
 - [x] **Phase 3**: Git Initialization (Completed - Local repo ready at `v1`).
-- [/] **Phase 4**: GitHub Sync (Pending - Waiting for user Repository URL).
+- [x] **Phase 4**: GitHub Sync (Completed - Remotes configured).
+- [x] **Phase 4.1**: UI Polishing & Search (Completed - v1.1).
 - [/] **Phase 5**: Play Store Review (Pending - In progress by user).
 
-## 5. Quick Commands for User
-- **Run App**: Open the folder in Android Studio and click the Green Play button (▶️).
-- **Clean Build**: `./gradlew clean build`
-- **Release Bundle**: `./gradlew bundleRelease` (Found in `app/build/outputs/bundle/release/`)
+## 5. Deployment & Sync
+To push your latest changes (including v1.1) to GitHub, run:
+```bash
+git add .
+git commit -m "v1.1: UI polishing, terminology unification, and search feature"
+git push -u origin master
+```
+> [!NOTE]
+> If prompted for credentials, follow the GitHub CLI or personal access token (PAT) flow.
 
 ## 6. Git Sync Instructions
 Once the GitHub URL is ready, run:
